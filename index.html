@@ -112,10 +112,15 @@
 
       <!-- 2. CV -->
       <p class="section-title">Resume</p>
-      <a class="btn" href="assets/Pierre-Fourel-CV.pdf" target="_blank" rel="noopener">
+      <a class="btn" id="cv-view" href="assets/Pierre-Fourel-CV.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-        <span class="label">View my CV<span class="sub">PDF · view or download</span></span>
+        <span class="label">View my CV<span class="sub">Open the PDF</span></span>
         <span class="chev">›</span>
+      </a>
+      <a class="btn" id="cv-download" href="assets/Pierre-Fourel-CV.pdf" download="Pierre-Fourel-CV.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="label">Download my CV<span class="sub">Save the PDF to your phone</span></span>
+        <span class="chev">↓</span>
       </a>
 
       <!-- 3. CONTACT -->
@@ -139,5 +144,48 @@
 
     <footer>© Pierre Fourel</footer>
   </main>
+  <script>
+    // Each visitor keeps the CV version they first received.
+    // Priority: ?cv=<id> in the scanned link > version remembered on this device > current version.
+    (function () {
+      var ok = function (id) { return typeof id === "string" && /^cv-[0-9-]+$/.test(id); };
+      var ls = {
+        get: function () { try { return localStorage.getItem("cv"); } catch (e) { return null; } },
+        set: function (v) { try { localStorage.setItem("cv", v); } catch (e) {} }
+      };
+      function use(id) {
+        var href = "assets/cv/" + id + ".pdf";
+        document.getElementById("cv-view").href = href;
+        document.getElementById("cv-download").href = href;
+      }
+      function exists(id) {
+        return fetch("assets/cv/" + id + ".pdf", { method: "HEAD" }).then(function (r) { return r.ok; }).catch(function () { return false; });
+      }
+      var fromLink = new URLSearchParams(location.search).get("cv");
+      var remembered = ls.get();
+      // Show something right away, then confirm.
+      if (ok(fromLink)) use(fromLink); else if (ok(remembered)) use(remembered);
+      fetch("assets/cv.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        var current = ok(j.current) ? j.current : null;
+        // Try the scanned link's version, then the remembered one, then fall back to current.
+        var tries = [];
+        if (ok(fromLink)) tries.push(fromLink);
+        if (ok(remembered) && remembered !== fromLink) tries.push(remembered);
+        function next(i) {
+          if (i >= tries.length) {
+            if (!current) return;
+            use(current);
+            // If the link's version isn't online yet (just uploaded), don't remember the fallback.
+            if (!ok(fromLink)) ls.set(current);
+            return;
+          }
+          return exists(tries[i]).then(function (yes) {
+            if (yes) { use(tries[i]); ls.set(tries[i]); } else return next(i + 1);
+          });
+        }
+        return next(0);
+      }).catch(function () {});
+    })();
+  </script>
 </body>
 </html>
