@@ -4,39 +4,31 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Pierre Fourel</title>
-  <meta name="description" content="Pierre Fourel. Entrepreneur, co-founder and CEO of Polifeb, founder of Sell For You. CV, LinkedIn and contact details." />
+  <meta name="description" content="Pierre Fourel. Entrepreneur, co-founder and CEO of Polifeb. CV, LinkedIn and contact details." />
   <meta property="og:title" content="Pierre Fourel" />
-  <meta property="og:description" content="Entrepreneur, co-founder and CEO of Polifeb, founder of Sell For You. Let's connect." />
+  <meta property="og:description" content="Entrepreneur, co-founder and CEO of Polifeb. Let's connect." />
   <meta property="og:image" content="assets/photo.png" />
-  <meta name="theme-color" content="#0f1115" />
+  <meta name="theme-color" content="#2c3c4b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f5f2;
-      --card: #ffffff;
-      --text: #15171c;
-      --muted: #5f6470;
-      --line: #e6e4df;
-      --accent: #0a66c2;
-      --accent-text: #ffffff;
-      --btn: #f1efea;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1115;
-        --card: #171a20;
-        --text: #f2f3f5;
-        --muted: #a0a6b2;
-        --line: #262a33;
-        --accent: #3b8ee8;
-        --accent-text: #ffffff;
-        --btn: #20242c;
-      }
+      --bg: #2c3c4b;          /* same blue as the photo background */
+      --bg2: #233140;
+      --card: rgba(255,255,255,.07);
+      --card-hover: rgba(255,255,255,.12);
+      --text: #f3f6f9;
+      --muted: #b4c2cf;
+      --line: rgba(255,255,255,.12);
+      --accent: #a9c8e6;      /* pastel blue */
+      --accent-text: #1d2a37;
+      --btn: #3a4b5c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { background: var(--bg); }
+    html { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%) fixed; }
+    body { background: transparent; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
@@ -52,8 +44,8 @@
     .avatar {
       width: 132px; height: 132px; border-radius: 50%;
       object-fit: cover; display: block; margin: 0 auto 18px;
-      border: 4px solid var(--card);
-      box-shadow: 0 8px 28px rgba(0,0,0,.14);
+      border: 4px solid rgba(255,255,255,.18);
+      box-shadow: 0 10px 30px rgba(0,0,0,.30);
       background: var(--btn);
     }
     h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
@@ -75,13 +67,14 @@
       transition: transform .12s ease, box-shadow .12s ease;
     }
     .btn:active { transform: scale(.98); }
-    .btn:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+    .btn:hover { background: var(--card-hover); }
     .btn svg { width: 22px; height: 22px; flex: none; }
     .btn .label { flex: 1; }
     .btn .sub { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 1px; }
     .btn .chev { color: var(--muted); }
     .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-    .btn.primary .sub, .btn.primary .chev { color: rgba(255,255,255,.8); }
+    .btn.primary .sub, .btn.primary .chev { color: rgba(29,42,55,.75); }
+    .btn.primary:hover { background: #bcd5ec; }
 
     .section-title {
       font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
@@ -98,14 +91,13 @@
       <img class="avatar" src="assets/photo.png" alt="Pierre Fourel" />
       <h1>Pierre Fourel</h1>
       <p class="role">Entrepreneur · Co-founder &amp; CEO of Polifeb</p>
-      <p class="role2">Founder of Sell For You · Applied Mathematics at Centrale Nantes</p>
+      <p class="role2">Aspiring Commodities Trader · Applied Mathematics</p>
       <p class="location">🇫🇷 French</p>
       <p class="bio">
         Hi, I'm Pierre, an entrepreneur. I co-founded and run Polifeb, an AI
-        automation and workflow company, and I founded Sell For You, a B2B sales
-        outsourcing company for start-ups. Alongside my ventures, I'm studying
-        applied mathematics at Centrale Nantes, with a strong interest in
-        quantitative finance. Great to meet you, let's stay in touch!
+        automation and workflow company. Alongside it, I'm an engineering student
+        in applied mathematics, and my goal is to become a commodities trader.
+        Great to meet you, let's stay in touch!
       </p>
     </section>
 
@@ -113,7 +105,7 @@
       <!-- 1. LINKEDIN -->
       <p class="section-title">LinkedIn</p>
       <a class="btn" href="https://www.linkedin.com/in/pierre-fourel-936151361" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.040-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.640-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <svg viewBox="0 0 24 24" fill="#7fb2e5"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.040-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.640-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
         <span class="label">Connect on LinkedIn<span class="sub">linkedin.com/in/pierre-fourel-936151361</span></span>
         <span class="chev">›</span>
       </a>
