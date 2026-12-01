@@ -44,6 +44,38 @@
   }
   .tabs button small { display: block; font-size: 13px; font-weight: 600; opacity: .9; margin-top: 2px; }
   .tabs button[aria-selected="true"] { background: #ffffff; color: #1d2a37; }
+  /* ---- CV update panel ---- */
+  .gear {
+    position: fixed; top: calc(env(safe-area-inset-top) + 12px); right: 14px;
+    width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.12); color: #fff; font-size: 22px;
+  }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: flex-end; justify-content: center; z-index: 10; }
+  .sheet-bg.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 480px; background: #1f2b38; border-radius: 22px 22px 0 0;
+    padding: 22px 18px calc(env(safe-area-inset-bottom) + 22px);
+    -webkit-user-select: text; user-select: text;
+  }
+  .sheet h2 { font-size: 20px; margin-bottom: 6px; }
+  .sheet p.note { color: #d3dde7; font-size: 14.5px; line-height: 1.4; margin-bottom: 16px; }
+  .sheet label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+  .sheet input[type=password], .sheet input[type=file] {
+    width: 100%; font: inherit; font-size: 16px; color: #fff;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px; padding: 12px;
+  }
+  .sheet .row { display: flex; gap: 10px; margin-top: 18px; }
+  .sheet button.act {
+    flex: 1; appearance: none; border: 0; border-radius: 12px; padding: 14px;
+    font: inherit; font-size: 16px; font-weight: 700;
+  }
+  .act.primary { background: #fff; color: #1d2a37; }
+  .act.primary:disabled { opacity: .5; }
+  .act.ghost { background: rgba(255,255,255,.12); color: #fff; }
+  .status { margin-top: 14px; font-size: 15px; font-weight: 600; min-height: 1.4em; line-height: 1.4; }
+  .status.ok { color: #9be3b4; } .status.err { color: #ffb4b4; }
+  .linkbtn { background: none; border: 0; color: #a9c8e6; font: inherit; font-size: 13.5px; text-decoration: underline; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -58,6 +90,28 @@
     <button role="tab" data-tab="page">Page<small>needs internet</small></button>
     <button role="tab" data-tab="contact">Contact<small>works offline</small></button>
   </nav>
+  <button class="gear" id="gear" aria-label="Settings">⚙︎</button>
+  <div class="sheet-bg" id="sheetbg">
+    <div class="sheet" role="dialog" aria-label="Update my CV">
+      <h2>Update my CV</h2>
+      <p class="note">Pick a new PDF: it replaces the CV people get when they scan your QR code. The update goes live in about 1–2 minutes. Needs internet.</p>
+      <div id="tokenBox">
+        <label for="token">GitHub access key (asked only once)</label>
+        <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" />
+      </div>
+      <div id="tokenSaved" hidden>
+        <p class="note" style="margin:0">🔑 Access key saved on this phone.</p>
+        <button class="linkbtn" id="forget">Remove the key</button>
+      </div>
+      <label for="file">New CV (PDF)</label>
+      <input type="file" id="file" accept="application/pdf,.pdf" />
+      <div class="row">
+        <button class="act ghost" id="close">Close</button>
+        <button class="act primary" id="upload">Upload</button>
+      </div>
+      <p class="status" id="status"></p>
+    </div>
+  </div>
 <script>
   const hints = {
     page: "Scan to see my LinkedIn, CV &amp; contact",
@@ -75,6 +129,47 @@
   let start = "page";
   try { const t = localStorage.getItem("tab"); if (t === "contact") start = t; } catch (e) {}
   show(start);
+
+  // ---- CV update (writes assets/Pierre-Fourel-CV.pdf in the GitHub repo) ----
+  const REPO = "pierre-polifeb/pierre-fourel", CV_PATH = "assets/Pierre-Fourel-CV.pdf";
+  const $ = id => document.getElementById(id);
+  const getKey = () => { try { return localStorage.getItem("ghkey") || ""; } catch (e) { return ""; } };
+  function refreshKeyUI() { const has = !!getKey(); $("tokenBox").hidden = has; $("tokenSaved").hidden = !has; }
+  function setStatus(msg, cls) { $("status").textContent = msg; $("status").className = "status " + (cls || ""); }
+  $("gear").onclick = () => { refreshKeyUI(); setStatus(""); $("sheetbg").classList.add("open"); };
+  $("close").onclick = () => $("sheetbg").classList.remove("open");
+  $("sheetbg").onclick = e => { if (e.target === $("sheetbg")) $("sheetbg").classList.remove("open"); };
+  $("forget").onclick = () => { try { localStorage.removeItem("ghkey"); } catch (e) {} refreshKeyUI(); };
+  const toB64 = f => new Promise((res, rej) => { const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(f); });
+  $("upload").onclick = async () => {
+    const file = $("file").files[0];
+    let key = getKey() || $("token").value.trim();
+    if (!key) return setStatus("Paste your GitHub access key first.", "err");
+    if (!file) return setStatus("Choose a PDF file first.", "err");
+    if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") return setStatus("The file must be a PDF.", "err");
+    if (file.size > 20 * 1024 * 1024) return setStatus("PDF too large (max 20 MB).", "err");
+    if (!navigator.onLine) return setStatus("No internet connection. Try again with network.", "err");
+    $("upload").disabled = true; setStatus("Uploading…");
+    const api = `https://api.github.com/repos/${REPO}/contents/${CV_PATH}`;
+    const headers = { "Authorization": "Bearer " + key, "Accept": "application/vnd.github+json" };
+    try {
+      const cur = await fetch(api + "?ref=main", { headers, cache: "no-store" });
+      if (cur.status === 401) throw new Error("The access key is wrong or expired.");
+      const sha = cur.ok ? (await cur.json()).sha : undefined;
+      const body = { message: "Update CV from phone", content: await toB64(file), branch: "main" };
+      if (sha) body.sha = sha;
+      const put = await fetch(api, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (put.status === 401) throw new Error("The access key is wrong or expired.");
+      if (put.status === 403 || put.status === 404) throw new Error("The access key isn't allowed to write to the site.");
+      if (!put.ok) throw new Error("GitHub error " + put.status + ".");
+      try { localStorage.setItem("ghkey", key); } catch (e) {}
+      $("token").value = ""; $("file").value = ""; refreshKeyUI();
+      setStatus("✅ CV updated! Live for people who scan in about 1–2 minutes.", "ok");
+    } catch (err) {
+      setStatus("❌ " + (err.message || "Upload failed."), "err");
+    } finally { $("upload").disabled = false; }
+  };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
