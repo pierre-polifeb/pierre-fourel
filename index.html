@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pierre Fourel</title>
+  <meta name="description" content="Pierre Fourel. Mathematical engineering student, aspiring quant and co-founder of an AI services start-up. CV, LinkedIn and contact details." />
+  <meta property="og:title" content="Pierre Fourel" />
+  <meta property="og:description" content="Mathematical engineering student, aspiring quant and co-founder of an AI services start-up. Let's connect." />
+  <meta property="og:image" content="assets/photo.png" />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --card: #ffffff;
+      --text: #15171c;
+      --muted: #5f6470;
+      --line: #e6e4df;
+      --accent: #0a66c2;
+      --accent-text: #ffffff;
+      --btn: #f1efea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #171a20;
+        --text: #f2f3f5;
+        --muted: #a0a6b2;
+        --line: #262a33;
+        --accent: #3b8ee8;
+        --accent-text: #ffffff;
+        --btn: #20242c;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: 100%; max-width: 440px; }
+
+    .profile { text-align: center; margin-bottom: 28px; }
+    .avatar {
+      width: 132px; height: 132px; border-radius: 50%;
+      object-fit: cover; display: block; margin: 0 auto 18px;
+      border: 4px solid var(--card);
+      box-shadow: 0 8px 28px rgba(0,0,0,.14);
+      background: var(--btn);
+    }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .role { color: var(--accent); font-weight: 600; font-size: 15px; margin-top: 6px; line-height: 1.45; }
+    .location { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .bio {
+      color: var(--muted); font-size: 15.5px; line-height: 1.6;
+      margin: 18px auto 0; max-width: 380px;
+    }
+
+    .actions { display: grid; gap: 10px; }
+    .btn {
+      display: flex; align-items: center; gap: 14px;
+      padding: 15px 18px; border-radius: 14px;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--line);
+      text-decoration: none; font-weight: 600; font-size: 15.5px;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+    .btn svg { width: 22px; height: 22px; flex: none; }
+    .btn .label { flex: 1; }
+    .btn .sub { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 1px; }
+    .btn .chev { color: var(--muted); }
+    .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .btn.primary .sub, .btn.primary .chev { color: rgba(255,255,255,.8); }
+
+    .section-title {
+      font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--muted); font-weight: 600; margin: 22px 4px 2px;
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- ====== EDIT YOUR INFO HERE ====== -->
+    <section class="profile">
+      <img class="avatar" src="assets/photo.png" alt="Pierre Fourel" />
+      <h1>Pierre Fourel</h1>
+      <p class="role">Applied Mathematics Engineering Student at Centrale Nantes<br>Aspiring Quant · Co-founder of Polifeb</p>
+      <p class="location">🇫🇷 French</p>
+      <p class="bio">
+        Hi, I'm Pierre. I'm a French engineering student at Centrale Nantes, specialising in
+        applied mathematics, and I'm working towards a career in quantitative finance.
+        I'm also an entrepreneur: I co-founded Polifeb, a start-up that provides AI services.
+        Great to meet you, let's stay in touch!
+      </p>
+    </section>
+
+    <section class="actions">
+      <!-- 1. LINKEDIN -->
+      <p class="section-title">LinkedIn</p>
+      <a class="btn" href="https://www.linkedin.com/in/pierre-fourel-936151361" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.040-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.640-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <span class="label">Connect on LinkedIn<span class="sub">linkedin.com/in/pierre-fourel-936151361</span></span>
+        <span class="chev">›</span>
+      </a>
+
+      <!-- 2. CV -->
+      <p class="section-title">Resume</p>
+      <a class="btn" href="assets/Pierre-Fourel-CV.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span class="label">View my CV<span class="sub">PDF · view or download</span></span>
+        <span class="chev">›</span>
+      </a>
+
+      <!-- 3. CONTACT -->
+      <p class="section-title">Contact</p>
+      <a class="btn" href="mailto:pierre.fourel2005@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        <span class="label">Email<span class="sub">pierre.fourel2005@gmail.com</span></span>
+        <span class="chev">›</span>
+      </a>
+      <a class="btn" href="tel:+33663711438">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.910a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="label">Phone<span class="sub">+33 6 63 71 14 38</span></span>
+        <span class="chev">›</span>
+      </a>
+      <a class="btn primary" href="assets/pierre-fourel.vcf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        <span class="label">Save my contact<span class="sub">Add me to your phone in one tap</span></span>
+      </a>
+    </section>
+    <!-- ====== END OF YOUR INFO ====== -->
+
+    <footer>© Pierre Fourel</footer>
+  </main>
+</body>
+</html>
